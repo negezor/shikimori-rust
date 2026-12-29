@@ -1,4 +1,4 @@
-use super::schema;
+use super::{schema, types::EntitySort};
 
 #[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "UserRateTargetTypeEnum", rename_all = "PascalCase")]
@@ -40,4 +40,29 @@ pub enum UserRateStatus {
     Completed,
     OnHold,
     Dropped,
+}
+
+#[derive(cynic::InputObject, Clone, Debug)]
+#[cynic(graphql_type = "UserRateOrderInputType")]
+pub struct UserRateOrderInput {
+    pub field: UserRateOrderField,
+    pub order: EntitySort,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn serializes_user_rate_order_input() {
+        let input = UserRateOrderInput {
+            field: UserRateOrderField::UpdatedAt,
+            order: EntitySort::Desc,
+        };
+
+        assert_eq!(
+            serde_json::to_value(input).unwrap(),
+            serde_json::json!({ "field": "updated_at", "order": "desc" })
+        );
+    }
 }

@@ -36,3 +36,71 @@ pub enum AnimeStatus {
     Ongoing,
     Released,
 }
+
+#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[cynic(graphql_type = "AnimeOriginEnum", rename_all = "snake_case")]
+pub enum AnimeOrigin {
+    /// Original
+    Original,
+
+    /// Manga
+    Manga,
+
+    /// Web manga
+    WebManga,
+
+    /// 4-koma manga
+    FourKomaManga,
+
+    /// Novel
+    Novel,
+
+    /// Web novel
+    WebNovel,
+
+    /// Visual novel
+    VisualNovel,
+
+    /// Light novel
+    LightNovel,
+
+    /// Game
+    Game,
+
+    /// Card game
+    CardGame,
+
+    /// Music
+    Music,
+
+    /// Radio
+    Radio,
+
+    /// Book
+    Book,
+
+    /// Picture book
+    PictureBook,
+
+    /// Mixed media
+    MixedMedia,
+
+    /// Other
+    Other,
+
+    /// Unknown
+    Unknown,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn serializes_anime_origin() {
+        assert_eq!(
+            serde_json::to_value(AnimeOrigin::FourKomaManga).unwrap(),
+            "four_koma_manga"
+        );
+    }
+}

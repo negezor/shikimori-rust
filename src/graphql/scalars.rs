@@ -153,6 +153,25 @@ impl MangaStatusString {
 }
 
 #[derive(cynic::Scalar, Debug)]
+pub struct OriginString(String);
+
+impl OriginString {
+    pub fn new(s: impl Into<String>) -> Self {
+        Self(s.into())
+    }
+
+    /// Returns a reference to the value of this `OriginString`
+    pub fn inner(&self) -> &str {
+        &self.0
+    }
+
+    /// Converts this `OriginString` into its inner value
+    pub fn into_inner(self) -> String {
+        self.0
+    }
+}
+
+#[derive(cynic::Scalar, Debug)]
 pub struct PositiveInt(u32);
 
 impl PositiveInt {
