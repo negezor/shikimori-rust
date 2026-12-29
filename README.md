@@ -14,7 +14,7 @@
 Install [shikimori from crates.io](https://crates.io/crates/shikimori). Add the following line to your `Cargo.toml` file's dependencies section:
 
 ```toml
-shikimori = "0.5"
+shikimori = "0.6"
 ```
 
 Or you can add with cargo
@@ -137,7 +137,7 @@ To register the schema for your queries, add `shikimori` to `[build-dependencies
 
 ```toml
 [build-dependencies]
-shikimori = { version = "0.5", features = ["register-graphql-schema"] }
+shikimori = { version = "0.6", features = ["register-graphql-schema"] }
 ```
 
 Then call it in the `build.rs` file:
