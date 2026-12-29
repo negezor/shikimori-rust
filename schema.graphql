@@ -1,6 +1,3 @@
-# Requires that exactly one field must be supplied and that field must not be `null`.
-directive @oneOf on INPUT_OBJECT
-
 type Anime {
   airedOn: IncompleteDate
   characterRoles: [CharacterRole!]
@@ -10,7 +7,7 @@ type Anime {
   descriptionHtml: String
   descriptionSource: String
 
-  # Duration in minutes
+  """Duration in minutes"""
   duration: Int
   english: String
   episodes: Int!
@@ -19,7 +16,7 @@ type Anime {
   fandubbers: [String!]!
   fansubbers: [String!]!
 
-  # Franchise name
+  """Franchise name"""
   franchise: String
   genres: [Genre!]
   id: ID!
@@ -29,6 +26,9 @@ type Anime {
   licenseNameRu: String
   licensors: [String!]
   malId: ID
+
+  """MyAnimeList score (formerly returned as score)."""
+  malScore: Float
   name: String!
   nextEpisodeAt: ISO8601DateTime
   opengraphImageUrl: String
@@ -39,6 +39,8 @@ type Anime {
   related: [Related!]
   releasedOn: IncompleteDate
   russian: String
+
+  """Shikimori community score, or null until enough ratings are available."""
   score: Float
   scoresStats: [ScoreStat!]
   screenshots: [Screenshot!]!
@@ -55,161 +57,165 @@ type Anime {
 }
 
 enum AnimeKindEnum {
-  # TV Series
+  """TV Series"""
   tv
 
-  # Movie
+  """Movie"""
   movie
 
-  # OVA
+  """OVA"""
   ova
 
-  # ONA
+  """ONA"""
   ona
 
-  # Special
+  """Special"""
   special
 
-  # TV Special
+  """TV Special"""
   tv_special
 
-  # Music
+  """Music"""
   music
 
-  # PV
+  """PV"""
   pv
 
-  # CM
+  """CM"""
   cm
 }
 
-# List of values separated by comma.
-# Add `!` before value to apply negative filter.
-#
-#
-# `movie` - Movies
-#
-# `music` - Music
-#
-# `ona` - ONA
-#
-# `ova/ona` - OVA/ONA
-#
-# `ova` - OVA
-#
-# `special` - Specials
-#
-# `tv` - TV Series
-#
-# `tv_13` - Short TV Series
-#
-# `tv_24` - Average TV Series
-#
-# `tv_48` - Long TV Series
-#
-# `tv_special` - TV Specials
-#
-# `pv` - Promotional Videos
-#
-# `cm` - Commercial Messages
+"""
+List of values separated by comma.
+Add `!` before value to apply negative filter.
+
+
+`movie` - Movies
+
+`music` - Music
+
+`ona` - ONA
+
+`ova/ona` - OVA/ONA
+
+`ova` - OVA
+
+`special` - Specials
+
+`tv` - TV Series
+
+`tv_13` - Short TV Series
+
+`tv_24` - Average TV Series
+
+`tv_48` - Long TV Series
+
+`tv_special` - TV Specials
+
+`pv` - Promotional Videos
+
+`cm` - Commercial Messages
+"""
 scalar AnimeKindString
 
 enum AnimeOriginEnum {
-  # Original
+  """Original"""
   original
 
-  # Manga
+  """Manga"""
   manga
 
-  # Web manga
+  """Web manga"""
   web_manga
 
-  # 4-koma manga
+  """4-koma manga"""
   four_koma_manga
 
-  # Novel
+  """Novel"""
   novel
 
-  # Web novel
+  """Web novel"""
   web_novel
 
-  # Visual novel
+  """Visual novel"""
   visual_novel
 
-  # Light novel
+  """Light novel"""
   light_novel
 
-  # Game
+  """Game"""
   game
 
-  # Card game
+  """Card game"""
   card_game
 
-  # Music
+  """Music"""
   music
 
-  # Radio
+  """Radio"""
   radio
 
-  # Book
+  """Book"""
   book
 
-  # Picture book
+  """Picture book"""
   picture_book
 
-  # Mixed media
+  """Mixed media"""
   mixed_media
 
-  # Other
+  """Other"""
   other
 
-  # Unknown
+  """Unknown"""
   unknown
 }
 
 enum AnimeRatingEnum {
-  # None
+  """None"""
   none
 
-  # G
+  """G"""
   g
 
-  # PG
+  """PG"""
   pg
 
-  # PG-13
+  """PG-13"""
   pg_13
 
-  # R-17
+  """R-17"""
   r
 
-  # R+
+  """R+"""
   r_plus
 
-  # Rx
+  """Rx"""
   rx
 }
 
 enum AnimeStatusEnum {
-  # Planned
+  """Planned"""
   anons
 
-  # Airing
+  """Airing"""
   ongoing
 
-  # Released
+  """Released"""
   released
 }
 
-# List of values separated by comma.
-# Add `!` before value to apply negative filter.
-#
-#
-# `anons` - Planned
-#
-# `ongoing` - Airing
-#
-# `released` - Released
+"""
+List of values separated by comma.
+Add `!` before value to apply negative filter.
+
+
+`anons` - Planned
+
+`ongoing` - Airing
+
+`released` - Released
+"""
 scalar AnimeStatusString
 
 type Character {
@@ -271,24 +277,24 @@ type ContestMatch {
 }
 
 enum ContestMatchStateEnum {
-  # created
+  """created"""
   created
 
-  # started
+  """started"""
   started
 
-  # freezed
+  """freezed"""
   freezed
 
-  # finished
+  """finished"""
   finished
 }
 
 enum ContestMemberTypeEnum {
-  # Anime
+  """Anime"""
   anime
 
-  # Characters
+  """Characters"""
   character
 }
 
@@ -302,50 +308,52 @@ type ContestRound {
 }
 
 enum ContestRoundStateEnum {
-  # created
+  """created"""
   created
 
-  # started
+  """started"""
   started
 
-  # finished
+  """finished"""
   finished
 }
 
 enum ContestStateEnum {
-  # created
+  """created"""
   created
 
-  # proposing
+  """proposing"""
   proposing
 
-  # started
+  """started"""
   started
 
-  # finished
+  """finished"""
   finished
 }
 
 enum ContestStrategyTypeEnum {
-  # Double elimination
+  """Double elimination"""
   double_elimination
 
-  # Olympic system
+  """Olympic system"""
   play_off
 
-  # Swiss system
+  """Swiss system"""
   swiss
 }
 
-# List of values separated by comma.
-# Add `!` before value to apply negative filter.
-#
-#
-# `S` - Less than 10 minutes
-#
-# `D` - Less than 30 minutes
-#
-# `F` - More than 30 minutes
+"""
+List of values separated by comma.
+Add `!` before value to apply negative filter.
+
+
+`S` - Less than 10 minutes
+
+`D` - Less than 30 minutes
+
+`F` - More than 30 minutes
+"""
 scalar DurationString
 
 type ExternalLink {
@@ -357,112 +365,112 @@ type ExternalLink {
 }
 
 enum ExternalLinkKindEnum {
-  # Official Site
+  """Official Site"""
   official_site
 
-  # Wikipedia
+  """Wikipedia"""
   wikipedia
 
-  # Anime News Network
+  """Anime News Network"""
   anime_news_network
 
-  # MyAnimeList
+  """MyAnimeList"""
   myanimelist
 
-  # AniDB
+  """AniDB"""
   anime_db
 
-  # World Art
+  """World Art"""
   world_art
 
-  # KinoPoisk
+  """KinoPoisk"""
   kinopoisk
 
-  # Kage Project
+  """Kage Project"""
   kage_project
 
-  # Twitter/X
+  """Twitter/X"""
   twitter
 
-  # Anime 365
+  """Anime 365"""
   smotret_anime
 
-  # Shikimori
+  """Shikimori"""
   shiki
 
-  # Amediateka
+  """Amediateka"""
   amediateka
 
-  # Crunchyroll
+  """Crunchyroll"""
   crunchyroll
 
-  # Amazon
+  """Amazon"""
   amazon
 
-  # Hidive
+  """Hidive"""
   hidive
 
-  # Hulu
+  """Hulu"""
   hulu
 
-  # Ivi
+  """Ivi"""
   ivi
 
-  # DEEP
+  """DEEP"""
   deep
 
-  # KinoPoisk HD
+  """KinoPoisk HD"""
   kinopoisk_hd
 
-  # Wink
+  """Wink"""
   wink
 
-  # Netflix
+  """Netflix"""
   netflix
 
-  # Okko
+  """Okko"""
   okko
 
-  # Youtube
+  """Youtube"""
   youtube
 
-  # ReManga
+  """ReManga"""
   remanga
 
-  # Senkuro
+  """Senkuro"""
   senkuro
 
-  # MangaLib
+  """MangaLib"""
   mangalib
 
-  # Baka-Updates
+  """Baka-Updates"""
   mangaupdates
 
-  # ReadManga
+  """ReadManga"""
   readmanga
 
-  # MangaDex
+  """MangaDex"""
   mangadex
 
-  # MangaFox
+  """MangaFox"""
   mangafox
 
-  # Mangachan
+  """Mangachan"""
   mangachan
 
-  # Mangahub
+  """Mangahub"""
   mangahub
 
-  # Novel.tl
+  """Novel.tl"""
   novel_tl
 
-  # RuRanobe
+  """RuRanobe"""
   ruranobe
 
-  # RanobeLib
+  """RanobeLib"""
   ranobelib
 
-  # Novel Updates
+  """Novel Updates"""
   novelupdates
 }
 
@@ -475,29 +483,29 @@ type Genre {
 }
 
 enum GenreEntryTypeEnum {
-  # Anime
+  """Anime"""
   Anime
 
-  # Manga
+  """Manga"""
   Manga
 }
 
 enum GenreKindEnum {
-  # Demographic
+  """Demographic"""
   demographic
 
-  # Genre
+  """Genre"""
   genre
 
-  # Theme
+  """Theme"""
   theme
 }
 
-# An ISO 8601-encoded date
-scalar ISO8601Date
+"""An ISO 8601-encoded date"""
+scalar ISO8601Date @specifiedBy(url: "https://tools.ietf.org/html/rfc3339")
 
-# An ISO 8601-encoded datetime
-scalar ISO8601DateTime
+"""An ISO 8601-encoded datetime"""
+scalar ISO8601DateTime @specifiedBy(url: "https://tools.ietf.org/html/rfc3339")
 
 type IncompleteDate {
   date: ISO8601Date
@@ -518,7 +526,7 @@ type Manga {
   english: String
   externalLinks: [ExternalLink!]
 
-  # Franchise name
+  """Franchise name"""
   franchise: String
   genres: [Genre!]
   id: ID!
@@ -528,6 +536,9 @@ type Manga {
   licenseNameRu: String
   licensors: [String!]
   malId: ID
+
+  """MyAnimeList score (formerly returned as score)."""
+  malScore: Float
   name: String!
   opengraphImageUrl: String
   personRoles: [PersonRole!]
@@ -536,6 +547,8 @@ type Manga {
   related: [Related!]
   releasedOn: IncompleteDate
   russian: String
+
+  """Shikimori community score, or null until enough ratings are available."""
   score: Float
   scoresStats: [ScoreStat!]
   status: MangaStatusEnum
@@ -549,188 +562,196 @@ type Manga {
 }
 
 enum MangaKindEnum {
-  # Manga
+  """Manga"""
   manga
 
-  # Manhwa
+  """Manhwa"""
   manhwa
 
-  # Manhua
+  """Manhua"""
   manhua
 
-  # Light Novel
+  """Light Novel"""
   light_novel
 
-  # Novel
+  """Novel"""
   novel
 
-  # One Shot
+  """One Shot"""
   one_shot
 
-  # Doujin
+  """Doujin"""
   doujin
 }
 
-# List of values separated by comma.
-# Add `!` before value to apply negative filter.
-#
-#
-# `doujin` - Doujin
-#
-# `manga` - Manga
-#
-# `manhua` - Manhua
-#
-# `manhwa` - Manhwa
-#
-# `light_novel` - Light Novels
-#
-# `novel` - Novels
-#
-# `one_shot` - One Shots
+"""
+List of values separated by comma.
+Add `!` before value to apply negative filter.
+
+
+`doujin` - Doujin
+
+`manga` - Manga
+
+`manhua` - Manhua
+
+`manhwa` - Manhwa
+
+`light_novel` - Light Novels
+
+`novel` - Novels
+
+`one_shot` - One Shots
+"""
 scalar MangaKindString
 
 enum MangaStatusEnum {
-  # Planned
+  """Planned"""
   anons
 
-  # Publishing
+  """Publishing"""
   ongoing
 
-  # Published
+  """Published"""
   released
 
-  # Paused
+  """Paused"""
   paused
 
-  # Discontinued
+  """Discontinued"""
   discontinued
 }
 
-# List of values separated by comma.
-# Add `!` before value to apply negative filter.
-#
-#
-# `anons` - Planned
-#
-# `ongoing` - Publishing
-#
-# `released` - Published
-#
-# `paused` - Paused
-#
-# `discontinued` - Discontinued
+"""
+List of values separated by comma.
+Add `!` before value to apply negative filter.
+
+
+`anons` - Planned
+
+`ongoing` - Publishing
+
+`released` - Published
+
+`paused` - Paused
+
+`discontinued` - Discontinued
+"""
 scalar MangaStatusString
 
 type Mutation {
-  # An example field added by the generator
+  """An example field added by the generator"""
   testField: String!
 }
 
-# List of values separated by comma.
-# Add `!` before value to apply negative filter.
-#
-#
-# `planned` - Planned to Watch
-#
-# `watching` - Watching
-#
-# `rewatching` - Rewatching
-#
-# `completed` - Completed
-#
-# `on_hold` - On Hold
-#
-# `dropped` - Dropped
+"""
+List of values separated by comma.
+Add `!` before value to apply negative filter.
+
+
+`planned` - Planned to Watch
+
+`watching` - Watching
+
+`rewatching` - Rewatching
+
+`completed` - Completed
+
+`on_hold` - On Hold
+
+`dropped` - Dropped
+"""
 scalar MylistString
 
 enum OrderEnum {
-  # By ID
+  """By ID"""
   id
 
-  # id_desc
+  """id_desc"""
   id_desc
 
-  # By rank
+  """By rank"""
   ranked
 
-  # By type
+  """By type"""
   kind
 
-  # By popularity
+  """By popularity"""
   popularity
 
-  # In alphabetical order
+  """In alphabetical order"""
   name
 
-  # By release date
+  """By release date"""
   aired_on
 
-  # By number of episodes
+  """By number of episodes"""
   episodes
 
-  # By status
+  """By status"""
   status
 
-  # By random
+  """By random"""
   random
 
-  # By random
+  """By random"""
   ranked_random
 
-  # By Shikimori ranking
+  """By Shikimori ranking"""
   ranked_shiki
 
-  # created_at
+  """created_at"""
   created_at
 
-  # created_at_desc
+  """created_at_desc"""
   created_at_desc
 
-  # By field updated_at on entity
+  """By field updated_at on entity"""
   updated_at
 
-  # updated_at_desc
+  """updated_at_desc"""
   updated_at_desc
 }
 
-# List of values separated by comma.
-# Add `!` before value to apply negative filter.
-#
-#
-# `card_game` - Card game
-#
-# `novel` - Novel
-#
-# `radio` - Radio
-#
-# `game` - Game
-#
-# `unknown` - Unknown
-#
-# `book` - Book
-#
-# `light_novel` - Light novel
-#
-# `web_novel` - Web novel
-#
-# `original` - Original
-#
-# `picture_book` - Picture book
-#
-# `music` - Music
-#
-# `manga` - Manga
-#
-# `visual_novel` - Visual novel
-#
-# `other` - Other
-#
-# `web_manga` - Web manga
-#
-# `four_koma_manga` - 4-koma manga
-#
-# `mixed_media` - Mixed media
+"""
+List of values separated by comma.
+Add `!` before value to apply negative filter.
+
+
+`card_game` - Card game
+
+`novel` - Novel
+
+`radio` - Radio
+
+`game` - Game
+
+`unknown` - Unknown
+
+`book` - Book
+
+`light_novel` - Light novel
+
+`web_novel` - Web novel
+
+`original` - Original
+
+`picture_book` - Picture book
+
+`music` - Music
+
+`manga` - Manga
+
+`visual_novel` - Visual novel
+
+`other` - Other
+
+`web_manga` - Web manga
+
+`four_koma_manga` - 4-koma manga
+
+`mixed_media` - Mixed media
+"""
 scalar OriginString
 
 type Person {
@@ -760,7 +781,7 @@ type PersonRole {
   rolesRu: [String!]!
 }
 
-# A positive integer (>= 1)
+"""A positive integer (>= 1)"""
 scalar PositiveInt
 
 type Poster {
@@ -789,43 +810,46 @@ type Query {
   animes(
     page: PositiveInt = 1
 
-    # Maximum 50
+    """Maximum 50"""
     limit: PositiveInt = 2
     order: OrderEnum = ranked
     kind: AnimeKindString
     status: AnimeStatusString
     season: SeasonString
 
-    # Minimal anime score
+    """Minimum Shikimori score (1–9)."""
     score: Int
+
+    """Minimum MyAnimeList score (1–9)."""
+    malScore: Int
     duration: DurationString
     rating: RatingString
     origin: OriginString
 
-    # List of comma separated genre ids
+    """List of comma separated genre ids"""
     genre: String
 
-    # List of comma separated studio ids
+    """List of comma separated studio ids"""
     studio: String
 
-    # List of comma separated franchises
+    """List of comma separated franchises"""
     franchise: String
 
-    # Set to `false` to allow hentai, yaoi and yuri
+    """Set to `false` to allow hentai, yaoi and yuri"""
     censored: Boolean
     mylist: MylistString
 
-    # List of comma separated ids
+    """List of comma separated ids"""
     ids: String
 
-    # List of comma separated ids
+    """List of comma separated ids"""
     excludeIds: String
     search: String
   ): [Anime!]!
   characters(
     page: PositiveInt = 1
 
-    # Maximum 50
+    """Maximum 50"""
     limit: PositiveInt = 2
     ids: String
     search: String
@@ -833,7 +857,7 @@ type Query {
   contests(
     page: PositiveInt = 1
 
-    # Maximum 10
+    """Maximum 10"""
     limit: PositiveInt = 2
     ids: [ID!]
   ): [Contest!]!
@@ -842,40 +866,43 @@ type Query {
   mangas(
     page: PositiveInt = 1
 
-    # Maximum 50
+    """Maximum 50"""
     limit: PositiveInt = 2
     order: OrderEnum = ranked
     kind: MangaKindString
     status: MangaStatusString
     season: SeasonString
 
-    # Minimal manga score
+    """Minimum Shikimori score (1–9)."""
     score: Int
 
-    # List of comma separated genre ids
+    """Minimum MyAnimeList score (1–9)."""
+    malScore: Int
+
+    """List of comma separated genre ids"""
     genre: String
 
-    # List of comma separated publisher ids
+    """List of comma separated publisher ids"""
     publisher: String
 
-    # List of comma separated franchises
+    """List of comma separated franchises"""
     franchise: String
 
-    # Set to `false` to allow hentai, yaoi and yuri
+    """Set to `false` to allow hentai, yaoi and yuri"""
     censored: Boolean
     mylist: MylistString
 
-    # List of comma separated ids
+    """List of comma separated ids"""
     ids: String
 
-    # List of comma separated ids
+    """List of comma separated ids"""
     excludeIds: String
     search: String
   ): [Manga!]!
   people(
     page: PositiveInt = 1
 
-    # Maximum 50
+    """Maximum 50"""
     limit: PositiveInt = 2
     ids: [ID!]
     search: String
@@ -886,10 +913,10 @@ type Query {
   userRates(
     page: PositiveInt = 1
 
-    # Maximum 50
+    """Maximum 50"""
     limit: PositiveInt = 2
 
-    # ID of current user is used by default
+    """ID of current user is used by default"""
     userId: ID
     targetType: UserRateTargetTypeEnum
     status: UserRateStatusEnum
@@ -898,83 +925,79 @@ type Query {
   users(
     page: PositiveInt = 1
 
-    # Maximum 50
+    """Maximum 50"""
     limit: PositiveInt = 2
     ids: [ID!]
     search: String
   ): [User!]!
 }
 
-# List of values separated by comma.
-# Add `!` before value to apply negative filter.
-#
-#
-# `none` - No rating
-#
-# `g` - G - All ages
-#
-# `pg` - PG - Children
-#
-# `pg_13` - PG-13 - Teens 13 or older
-#
-# `r` - R - 17+ recommended (violence & profanity)
-#
-# `r_plus` - R+ - Mild Nudity (may also contain violence & profanity)
-#
-# `rx` - Rx - Hentai (extreme sexual content/nudity)
+"""
+List of values separated by comma.
+Add `!` before value to apply negative filter.
+
+
+`none` - No rating
+
+`g` - G - All ages
+
+`pg` - PG - Children
+
+`pg_13` - PG-13 - Teens 13 or older
+
+`r` - R - 17+ recommended (violence & profanity)
+
+`r_plus` - R+ - Mild Nudity (may also contain violence & profanity)
+
+`rx` - Rx - Hentai (extreme sexual content/nudity)
+"""
 scalar RatingString
 
 type Related {
   anime: Anime
   id: ID!
   manga: Manga
-  relationEn: String!
-    @deprecated(
-      reason: "use relation_kind/relation_text instead. This field will be deleted after 2025-01-01"
-    )
+  relationEn: String! @deprecated(reason: "use relation_kind/relation_text instead. This field will be deleted after 2025-01-01")
   relationKind: RelationKindEnum!
-  relationRu: String!
-    @deprecated(
-      reason: "use relation_kind/relation_text instead. This field will be deleted after 2025-01-01"
-    )
+  relationRu: String! @deprecated(reason: "use relation_kind/relation_text instead. This field will be deleted after 2025-01-01")
   relationText: String!
 }
 
 enum RelationKindEnum {
-  # Adaptation
+  """Adaptation"""
   adaptation
 
-  # Alternative Setting
+  """Alternative Setting"""
   alternative_setting
 
-  # Alternative Version
+  """Alternative Version"""
   alternative_version
 
-  # Character
+  """Character"""
   character
 
-  # Full Story
+  """Full Story"""
   full_story
 
-  # Other
+  """Other"""
   other
 
-  # Parent Story
+  """Parent Story"""
   parent_story
 
-  # Prequel
+  """Prequel"""
   prequel
 
-  # Sequel
+  """Sequel"""
   sequel
 
-  # Side Story
+  """Side Story"""
   side_story
 
-  # Spin-off
+  """Spin-off"""
   spin_off
 
-  # Summary
+  """Summary"""
   summary
 }
 
@@ -990,27 +1013,14 @@ type Screenshot {
   x332Url: String!
 }
 
-# List of values separated by comma.
-# Add `!` before value to apply negative filter.
-#
-#
-# **Examples:**
-#
-# `summer_2017`
-#
-# `2016`
-#
-# `2014_2016`
-#
-# `199x`
-#
+"List of values separated by comma.\nAdd `!` before value to apply negative filter.\n\n\n**Examples:**\n\n`summer_2017`\n\n`2016`\n\n`2014_2016`\n\n`199x`\n"
 scalar SeasonString
 
 enum SortOrderEnum {
-  # Sort in ascending order
+  """Sort in ascending order"""
   asc
 
-  # Sort in descending order
+  """Sort in descending order"""
   desc
 }
 
@@ -1062,10 +1072,10 @@ type UserRate {
 }
 
 enum UserRateOrderFieldEnum {
-  # By id
+  """By id"""
   id
 
-  # By updated_at
+  """By updated_at"""
   updated_at
 }
 
@@ -1075,30 +1085,30 @@ input UserRateOrderInputType {
 }
 
 enum UserRateStatusEnum {
-  # Planned to Watch
+  """Planned to Watch"""
   planned
 
-  # Watching
+  """Watching"""
   watching
 
-  # Rewatching
+  """Rewatching"""
   rewatching
 
-  # Completed
+  """Completed"""
   completed
 
-  # On Hold
+  """On Hold"""
   on_hold
 
-  # Dropped
+  """Dropped"""
   dropped
 }
 
 enum UserRateTargetTypeEnum {
-  # Anime
+  """Anime"""
   Anime
 
-  # Manga
+  """Manga"""
   Manga
 }
 
@@ -1112,30 +1122,30 @@ type Video {
 }
 
 enum VideoKindEnum {
-  # PV
+  """PV"""
   pv
 
-  # Character trailer
+  """Character trailer"""
   character_trailer
 
-  # CM
+  """CM"""
   cm
 
-  # OP
+  """OP"""
   op
 
-  # ED
+  """ED"""
   ed
 
-  # Music
+  """Music"""
   op_ed_clip
 
-  # Clip
+  """Clip"""
   clip
 
-  # Other
+  """Other"""
   other
 
-  # Episode preview
+  """Episode preview"""
   episode_preview
 }
