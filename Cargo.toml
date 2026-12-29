@@ -33,7 +33,7 @@ cynic = { version = "3.14" }
 cynic-codegen = { version = "3.14", optional = true }
 
 [dev-dependencies]
-tokio = { version = "1.54", features = [
+tokio = { version = "1.55", features = [
     "macros",
     "rt-multi-thread"
 ] }
