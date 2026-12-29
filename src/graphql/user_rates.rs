@@ -1,13 +1,13 @@
 use super::{schema, types::EntitySort};
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "UserRateTargetTypeEnum", rename_all = "PascalCase")]
 pub enum UserRateTargetType {
     Anime,
     Manga,
 }
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "UserRateOrderFieldEnum", rename_all = "snake_case")]
 pub enum UserRateOrderField {
     /// By id
@@ -17,7 +17,7 @@ pub enum UserRateOrderField {
     UpdatedAt,
 }
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "VideoKindEnum", rename_all = "snake_case")]
 pub enum VideoKind {
     Pv,
@@ -31,7 +31,7 @@ pub enum VideoKind {
     Other,
 }
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "UserRateStatusEnum", rename_all = "snake_case")]
 pub enum UserRateStatus {
     Planned,
@@ -42,7 +42,7 @@ pub enum UserRateStatus {
     Dropped,
 }
 
-#[derive(cynic::InputObject, Clone, Debug)]
+#[derive(cynic::InputObject, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "UserRateOrderInputType")]
 pub struct UserRateOrderInput {
     pub field: UserRateOrderField,

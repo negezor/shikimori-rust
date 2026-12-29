@@ -1,6 +1,6 @@
 use super::schema;
 
-#[derive(cynic::Scalar, Debug)]
+#[derive(cynic::Scalar, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct AnimeKindString(String);
 
 impl AnimeKindString {
@@ -19,7 +19,7 @@ impl AnimeKindString {
     }
 }
 
-#[derive(cynic::Scalar, Debug)]
+#[derive(cynic::Scalar, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct DurationString(String);
 
 impl DurationString {
@@ -38,7 +38,7 @@ impl DurationString {
     }
 }
 
-#[derive(cynic::Scalar, Debug)]
+#[derive(cynic::Scalar, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct MangaKindString(String);
 
 impl MangaKindString {
@@ -57,7 +57,7 @@ impl MangaKindString {
     }
 }
 
-#[derive(cynic::Scalar, Debug)]
+#[derive(cynic::Scalar, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct MylistString(String);
 
 impl MylistString {
@@ -76,7 +76,7 @@ impl MylistString {
     }
 }
 
-#[derive(cynic::Scalar, Debug)]
+#[derive(cynic::Scalar, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct RatingString(String);
 
 impl RatingString {
@@ -95,7 +95,7 @@ impl RatingString {
     }
 }
 
-#[derive(cynic::Scalar, Debug)]
+#[derive(cynic::Scalar, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct SeasonString(String);
 
 impl SeasonString {
@@ -114,7 +114,7 @@ impl SeasonString {
     }
 }
 
-#[derive(cynic::Scalar, Debug)]
+#[derive(cynic::Scalar, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct AnimeStatusString(String);
 
 impl AnimeStatusString {
@@ -133,7 +133,7 @@ impl AnimeStatusString {
     }
 }
 
-#[derive(cynic::Scalar, Debug)]
+#[derive(cynic::Scalar, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct MangaStatusString(String);
 
 impl MangaStatusString {
@@ -152,7 +152,7 @@ impl MangaStatusString {
     }
 }
 
-#[derive(cynic::Scalar, Debug)]
+#[derive(cynic::Scalar, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct OriginString(String);
 
 impl OriginString {
@@ -171,7 +171,7 @@ impl OriginString {
     }
 }
 
-#[derive(cynic::Scalar, Debug)]
+#[derive(cynic::Scalar, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct PositiveInt(u32);
 
 impl PositiveInt {

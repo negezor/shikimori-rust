@@ -1,6 +1,6 @@
 use super::schema;
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "MangaKindEnum", rename_all = "snake_case")]
 pub enum MangaKind {
     Manga,
@@ -12,7 +12,7 @@ pub enum MangaKind {
     Doujin,
 }
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "MangaStatusEnum", rename_all = "snake_case")]
 pub enum MangaStatus {
     #[cynic(rename = "anons")]

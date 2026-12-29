@@ -1,6 +1,6 @@
 use super::schema;
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "ExternalLinkKindEnum", rename_all = "snake_case")]
 pub enum ExternalLinkKind {
     /// Official Site

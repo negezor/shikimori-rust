@@ -1,6 +1,6 @@
 use super::schema;
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "AnimeKindEnum", rename_all = "snake_case")]
 pub enum AnimeKind {
     Tv,
@@ -14,7 +14,7 @@ pub enum AnimeKind {
     Cm,
 }
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "AnimeRatingEnum", rename_all = "snake_case")]
 pub enum AnimeRating {
     None,
@@ -28,7 +28,7 @@ pub enum AnimeRating {
     Rx,
 }
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "AnimeStatusEnum", rename_all = "snake_case")]
 pub enum AnimeStatus {
     #[cynic(rename = "anons")]
@@ -37,7 +37,7 @@ pub enum AnimeStatus {
     Released,
 }
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "AnimeOriginEnum", rename_all = "snake_case")]
 pub enum AnimeOrigin {
     /// Original

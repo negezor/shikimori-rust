@@ -1,6 +1,6 @@
 use super::schema;
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "OrderEnum", rename_all = "snake_case")]
 pub enum EntityOrder {
     /// By ID
@@ -37,14 +37,14 @@ pub enum EntityOrder {
     UpdatedAtDesc,
 }
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "SortOrderEnum", rename_all = "snake_case")]
 pub enum EntitySort {
     Asc,
     Desc,
 }
 
-#[derive(cynic::Enum, Clone, Hash, PartialEq, Eq, Debug)]
+#[derive(cynic::Enum, Clone, Copy, Hash, PartialEq, Eq, Debug)]
 #[cynic(graphql_type = "RelationKindEnum", rename_all = "snake_case")]
 pub enum RelationKind {
     /// Adaptation
