@@ -1350,14 +1350,12 @@ dependencies = [
  "comma_serde_urlencoded",
  "cynic",
  "cynic-codegen",
- "futures-util",
  "reqwest",
  "serde",
  "serde_json",
  "thiserror 2.0.27",
  "tokio",
  "tower",
- "url",
 ]
 
 [[package]]
