@@ -71,7 +71,9 @@ pub struct Anime {
 
 #[tokio::main]
 async fn main() {
-    let client = ClientBuilder::new().build();
+    let client = ClientBuilder::new()
+        .build()
+        .expect("failed to build client");
 
     let response = client
         .query(AnimesQuery::build(AnimesQueryVariables {

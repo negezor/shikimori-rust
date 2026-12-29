@@ -116,25 +116,32 @@ impl ClientBuilder {
 
     /// Builds the [`Client`]
     ///
+    /// # Errors
+    ///
+    /// Returns [`Error::HttpError`] if the HTTP client cannot be built.
+    ///
     /// # Panics
     ///
-    /// Panics if the HTTP client cannot be built, or if called outside of a
-    /// Tokio runtime, because the request buffer spawns a background task.
+    /// Panics if called outside of a Tokio runtime, because the request buffer
+    /// spawns a background task.
     ///
     /// ```
     /// use shikimori::client::ClientBuilder;
     ///
     /// #[tokio::main]
-    /// async fn main() {
+    /// async fn main() -> Result<(), shikimori::error::Error> {
+    ///     let client = ClientBuilder::new()
+    ///         .api_key("q8p5vnf9crt7xfyzke4iwc6r5rvsurv7")
+    ///         .build()?;
     ///
-    ///    ClientBuilder::new().api_key("q8p5vnf9crt7xfyzke4iwc6r5rvsurv7").build();
+    ///     Ok(())
     /// }
     /// ```
-    pub fn build(self) -> Client {
+    pub fn build(self) -> Result<Client, Error> {
         let http_client = self
             .reqwest_client_builder
             .build()
-            .expect("failed to build reqwest client");
+            .map_err(Error::HttpError)?;
 
         let service = tower::ServiceBuilder::new()
             .buffer(10)
@@ -148,12 +155,12 @@ impl ClientBuilder {
                 move |req| client.execute(req)
             }));
 
-        Client {
+        Ok(Client {
             api_key: self.api_key,
             api_url: self.api_url,
             http_client: http_client.clone(),
             http_service: BoxCloneSyncService::new(service),
-        }
+        })
     }
 }
 
@@ -175,18 +182,22 @@ pub struct Client {
 impl Client {
     /// Create a client
     ///
+    /// See [`ClientBuilder::build`] for errors and panics.
+    ///
     /// # Example
     /// ```no_run
     /// use shikimori::client::Client;
     ///
     /// #[tokio::main]
-    /// async fn main() {
+    /// async fn main() -> Result<(), shikimori::error::Error> {
     ///     let api_key = std::env::var("SHIKIMORI_API_KEY").expect("SHIKIMORI_API_KEY is not set");
     ///
-    ///     let client = Client::new(api_key);
+    ///     let client = Client::new(api_key)?;
+    ///
+    ///     Ok(())
     /// }
     /// ```
-    pub fn new(api_key: impl Into<String>) -> Client {
+    pub fn new(api_key: impl Into<String>) -> Result<Client, Error> {
         ClientBuilder::new().api_key(api_key).build()
     }
 
@@ -328,7 +339,7 @@ mod tests {
             id: cynic::Id,
         }
 
-        let client = ClientBuilder::new().api_url("not a url").build();
+        let client = ClientBuilder::new().api_url("not a url").build().unwrap();
         let result = client.query(GenresQuery::build(())).await;
 
         assert!(matches!(result, Err(Error::HttpError(_))));
