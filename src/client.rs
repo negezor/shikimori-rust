@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use reqwest::{
     Client as ReqwestClient, ClientBuilder as ReqwestClientBuilder, Method, Proxy, Request,
-    RequestBuilder, Response,
+    RequestBuilder, Response, StatusCode,
 };
 use tower::{BoxError, ServiceExt, service_fn, util::BoxCloneSyncService};
 
@@ -209,27 +209,107 @@ impl Client {
             .init_request(Method::POST, "/graphql")
             .json(&operation)
             .build()
-            .expect("failed to build request");
+            .map_err(Error::HttpError)?;
 
-        let response = match self.send(request).await {
-            Ok(response) => response,
-            Err(err) => {
-                if err.is::<reqwest::Error>() {
-                    return err
-                        .downcast::<reqwest::Error>()
-                        .map_err(Error::BoxError)
-                        .and_then(|error| Err(Error::HttpError(*error)));
-                }
+        let response =
+            self.send(request)
+                .await
+                .map_err(|err| match err.downcast::<reqwest::Error>() {
+                    Ok(err) => Error::HttpError(*err),
+                    Err(err) => Error::BoxError(err),
+                })?;
 
-                return Err(Error::BoxError(err))?;
-            }
-        };
+        let status = response.status();
+        let body = response.text().await.map_err(Error::HttpError)?;
 
-        let response_text = response.text().await.map_err(Error::HttpError)?;
+        parse_response(status, body)
+    }
+}
 
-        let result: GraphQlResponse<ResponseData> =
-            serde_json::from_str(&response_text).map_err(|err| Error::Json(err, response_text))?;
+fn parse_response<ResponseData: serde::de::DeserializeOwned>(
+    status: StatusCode,
+    body: String,
+) -> Result<GraphQlResponse<ResponseData>, Error> {
+    match serde_json::from_str(&body) {
+        Ok(response) => Ok(response),
+        Err(_) if !status.is_success() => Err(Error::HttpStatus { status, body }),
+        Err(err) => Err(Error::Json(err, body)),
+    }
+}
 
-        Ok(result)
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[derive(Debug, serde::Deserialize)]
+    struct Data {
+        id: u32,
+    }
+
+    fn parse(status: StatusCode, body: &str) -> Result<GraphQlResponse<Data>, Error> {
+        parse_response(status, body.to_owned())
+    }
+
+    #[test]
+    fn parses_successful_data() {
+        let response = parse(StatusCode::OK, r#"{"data":{"id":1}}"#).unwrap();
+
+        assert_eq!(response.data.unwrap().id, 1);
+        assert!(response.errors.is_none());
+    }
+
+    #[test]
+    fn keeps_graphql_errors_on_unsuccessful_status() {
+        let response = parse(
+            StatusCode::BAD_REQUEST,
+            r#"{"errors":[{"message":"bad query"}]}"#,
+        )
+        .unwrap();
+
+        assert_eq!(response.errors.unwrap()[0].message, "bad query");
+    }
+
+    #[test]
+    fn returns_http_status_for_text_body() {
+        let error = parse(StatusCode::TOO_MANY_REQUESTS, "Retry later").unwrap_err();
+
+        assert!(matches!(
+            error,
+            Error::HttpStatus { status: StatusCode::TOO_MANY_REQUESTS, body } if body == "Retry later"
+        ));
+    }
+
+    #[test]
+    fn returns_json_error_for_invalid_successful_body() {
+        let error = parse(StatusCode::OK, "{").unwrap_err();
+
+        assert!(std::error::Error::source(&error).is_some());
+        assert!(matches!(error, Error::Json(_, body) if body == "{"));
+    }
+
+    #[tokio::test]
+    async fn invalid_api_url_returns_error() {
+        use cynic::QueryBuilder;
+
+        use crate::graphql::schema;
+
+        #[derive(cynic::QueryFragment, Debug)]
+        #[cynic(graphql_type = "Query")]
+        struct GenresQuery {
+            #[arguments(entryType: "Anime")]
+            #[allow(dead_code)]
+            genres: Vec<Genre>,
+        }
+
+        #[derive(cynic::QueryFragment, Debug)]
+        struct Genre {
+            #[allow(dead_code)]
+            id: cynic::Id,
+        }
+
+        let client = ClientBuilder::new().api_url("not a url").build();
+        let result = client.query(GenresQuery::build(())).await;
+
+        assert!(matches!(result, Err(Error::HttpError(_))));
     }
 }
