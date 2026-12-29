@@ -136,18 +136,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "comma_serde_urlencoded"
-version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "74e3b033ee8ddfb12f82249dcf338ba0a9f9956858628522919662fb9df659af"
-dependencies = [
- "form_urlencoded",
- "itoa",
- "ryu",
- "serde",
-]
-
-[[package]]
 name = "core-foundation"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1259,12 +1247,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
-name = "ryu"
-version = "1.0.23"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
-
-[[package]]
 name = "schannel"
 version = "0.1.31"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1347,7 +1329,6 @@ name = "shikimori"
 version = "0.5.0"
 dependencies = [
  "chrono",
- "comma_serde_urlencoded",
  "cynic",
  "cynic-codegen",
  "reqwest",
