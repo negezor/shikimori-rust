@@ -168,7 +168,7 @@ impl Client {
     /// Create a client
     ///
     /// # Example
-    /// ```
+    /// ```no_run
     /// use shikimori::client::Client;
     ///
     /// #[tokio::main]
