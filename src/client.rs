@@ -87,6 +87,11 @@ impl ClientBuilder {
         self
     }
 
+    /// Replaces the underlying `reqwest::ClientBuilder`
+    ///
+    /// This discards any previously set `timeout`, `proxy` and `user_agent`,
+    /// including the default User-Agent of this crate.
+    ///
     /// ```
     /// use shikimori::client::ClientBuilder;
     ///
@@ -102,16 +107,19 @@ impl ClientBuilder {
     /// use shikimori::client::ClientBuilder;
     ///
     /// ClientBuilder::new()
-    ///   .user_agent("");
+    ///   .user_agent("my-app/1.0");
     /// ```
-    pub fn user_agent(mut self, builder: impl Into<String>) -> ClientBuilder {
-        self.reqwest_client_builder = self.reqwest_client_builder.user_agent(builder.into());
+    pub fn user_agent(mut self, user_agent: impl Into<String>) -> ClientBuilder {
+        self.reqwest_client_builder = self.reqwest_client_builder.user_agent(user_agent.into());
         self
     }
 
-    // TODO: Add handle errors
-    /// # Panic
-    /// If api_key is not set and if it was not possible to build http client
+    /// Builds the [`Client`]
+    ///
+    /// # Panics
+    ///
+    /// Panics if the HTTP client cannot be built, or if called outside of a
+    /// Tokio runtime, because the request buffer spawns a background task.
     ///
     /// ```
     /// use shikimori::client::ClientBuilder;
@@ -198,6 +206,19 @@ impl Client {
         self.http_service.clone().oneshot(request).await
     }
 
+    /// Executes a GraphQL operation
+    ///
+    /// Requests are rate limited to 5 per second and 90 per minute, so the call
+    /// may wait before the request is sent. Clones of a client share the limits.
+    ///
+    /// GraphQL errors do not turn into [`Error`]: they are returned inside `Ok`,
+    /// in [`GraphQlResponse::errors`], possibly together with partial data.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if the request cannot be built or sent, if the server
+    /// answers with an unsuccessful status and the body is not a GraphQL
+    /// response, or if the body cannot be parsed.
     pub async fn query<
         Vars: serde::Serialize,
         ResponseData: serde::de::DeserializeOwned + 'static,

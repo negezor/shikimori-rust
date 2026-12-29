@@ -54,7 +54,7 @@ pub enum ExternalLinkKind {
     /// Ivi
     Ivi,
 
-    // DEEP
+    /// DEEP
     Deep,
 
     /// KinoPoisk HD

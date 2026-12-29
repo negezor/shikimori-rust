@@ -14,13 +14,20 @@
 Install [shikimori from crates.io](https://crates.io/crates/shikimori). Add the following line to your `Cargo.toml` file's dependencies section:
 
 ```toml
-shikimori = "0.4"
+shikimori = "0.5"
 ```
 
 Or you can add with cargo
 
 ```sh
 cargo add shikimori
+```
+
+The example below also needs the GraphQL schema to be [registered in `build.rs`](#schema-registration), as well as `chrono` and `tokio`:
+
+```sh
+cargo add chrono --features serde
+cargo add tokio --features macros,rt-multi-thread
 ```
 
 ## Usage
@@ -122,7 +129,16 @@ async fn main() {
 // )
 ```
 
-In the `build.rs` file with feature `register-graphql-schema` enabled
+### Schema registration
+
+To register the schema for your queries, add `shikimori` to `[build-dependencies]` with the `register-graphql-schema` feature:
+
+```toml
+[build-dependencies]
+shikimori = { version = "0.5", features = ["register-graphql-schema"] }
+```
+
+Then call it in the `build.rs` file:
 ```rs
 fn main() {
     shikimori::graphql::register_schema();
