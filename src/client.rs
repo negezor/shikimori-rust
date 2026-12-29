@@ -17,7 +17,7 @@ const CRATE_USER_AGENT: &str = concat!(
     " (+https://github.com/negezor/shikimori-rust)",
 );
 
-const DEFAULT_API_URL: &str = "https://shikimori.io/api";
+const DEFAULT_API_URL: &str = "https://shiki-mori.com/api";
 
 #[derive(Debug)]
 pub struct ClientBuilder {
@@ -51,7 +51,7 @@ impl ClientBuilder {
 
     /// Base URL for Shikimori API
     ///
-    /// Default: `https://shikimori.io/api`
+    /// Default: `https://shiki-mori.com/api`
     ///
     /// ```
     /// use shikimori::client::ClientBuilder;
