@@ -1,4 +1,4 @@
-use std::time::Duration;
+use std::{fmt, time::Duration};
 
 use reqwest::{
     Client as ReqwestClient, ClientBuilder as ReqwestClientBuilder, Method, Proxy, Request,
@@ -19,9 +19,19 @@ const CRATE_USER_AGENT: &str = concat!(
 
 const DEFAULT_API_URL: &str = "https://shiki-mori.com/api";
 
+/// API key that is never printed by `Debug`
+#[derive(Clone)]
+struct ApiKey(String);
+
+impl fmt::Debug for ApiKey {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("[redacted]")
+    }
+}
+
 #[derive(Debug)]
 pub struct ClientBuilder {
-    api_key: Option<String>,
+    api_key: Option<ApiKey>,
     api_url: String,
     reqwest_client_builder: ReqwestClientBuilder,
 }
@@ -45,7 +55,7 @@ impl ClientBuilder {
     ///   .api_key("q8p5vnf9crt7xfyzke4iwc6r5rvsurv7");
     /// ```
     pub fn api_key(mut self, api_key: impl Into<String>) -> ClientBuilder {
-        self.api_key = Some(api_key.into());
+        self.api_key = Some(ApiKey(api_key.into()));
         self
     }
 
@@ -173,7 +183,7 @@ impl Default for ClientBuilder {
 /// The top-level struct of the SDK, representing a client
 #[derive(Debug, Clone)]
 pub struct Client {
-    api_key: Option<String>,
+    api_key: Option<ApiKey>,
     api_url: String,
     http_client: ReqwestClient,
     http_service: BoxCloneSyncService<Request, Response, BoxError>,
@@ -206,7 +216,7 @@ impl Client {
             .http_client
             .request(method, format!("{}{}", self.api_url, path));
 
-        if let Some(api_key) = &self.api_key {
+        if let Some(ApiKey(api_key)) = &self.api_key {
             request = request.bearer_auth(api_key);
         }
 
@@ -317,6 +327,15 @@ mod tests {
 
         assert!(std::error::Error::source(&error).is_some());
         assert!(matches!(error, Error::Json(_, body) if body == "{"));
+    }
+
+    #[tokio::test]
+    async fn debug_output_hides_api_key() {
+        let builder = ClientBuilder::new().api_key("secret-token");
+        assert!(!format!("{builder:?}").contains("secret-token"));
+
+        let client = builder.build().unwrap();
+        assert!(!format!("{client:?}").contains("secret-token"));
     }
 
     #[tokio::test]
