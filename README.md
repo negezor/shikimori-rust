@@ -25,7 +25,7 @@ cargo add shikimori
 
 ## Usage
 
-You should also use [querygen](https://generator.cynic-rs.dev) to simplify your life, it is available at the link. Get the schema at URL `https://shiki-mori.com/api/graphql`
+You should also use [querygen](https://generator.cynic-rs.dev) to simplify your life, it is available at the link. Get the schema at URL `https://shiki-mori.com/api/doc/graphql/schema.graphql`
 
 ```rs
 use chrono::{DateTime, Utc};
